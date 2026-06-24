@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+states/
+*.class
+*.jar
+TLC.out
+MC.out
+*.dot

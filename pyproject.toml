@@ -1,0 +1,9 @@
+[project]
+name = "counting-proof"
+version = "0.1.0"
+description = "Formal proof artifacts and reference implementation for a counting-game state machine"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

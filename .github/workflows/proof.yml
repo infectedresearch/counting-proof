@@ -1,0 +1,31 @@
+name: proof
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-21-jre-headless curl dafny python3-pytest
+          mkdir -p "$HOME/.local/share/tla" "$HOME/.local/bin"
+          curl -L -o "$HOME/.local/share/tla/tla2tools.jar" \
+            https://github.com/tlaplus/tlaplus/releases/latest/download/tla2tools.jar
+          cat > "$HOME/.local/bin/tlc" <<'EOF'
+          #!/usr/bin/env sh
+          exec java -cp "$HOME/.local/share/tla/tla2tools.jar" tlc2.TLC "$@"
+          EOF
+          chmod +x "$HOME/.local/bin/tlc"
+
+      - name: Verify proof stack
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          ./scripts/check.sh
