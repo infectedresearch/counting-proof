@@ -1,7 +1,10 @@
 # Verified Counting Core
 
 This repository contains a small, publishable proof artifact for a Discord-style
-counting game state machine.
+counting game state machine. It is one of the public research projects around
+[Fracktron](https://fracktron.com/about/) by
+[infectedresearch](https://github.com/infectedresearch). See also the
+[developer hub](https://fracktron.com/developers/).
 
 It does **not** claim to verify a Discord bot implementation. It verifies the
 abstract counting-game core and provides a standalone Python reference model
